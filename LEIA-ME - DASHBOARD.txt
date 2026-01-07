@@ -1,0 +1,139 @@
+================================================================================
+                    DASHBOARD DE COBRANCA 2025 - FERREIRA COSTA
+================================================================================
+
+LOCALIZACAO DOS ARQUIVOS:
+
+- Planilha de dados: Esta pasta (Fechamento cobranca 25)
+- Dashboard e scripts: Pasta "Cobranca FC" (pasta ao lado)
+- Atalhos: Esta pasta (para facilitar o acesso)
+
+================================================================================
+
+COMO USAR:
+
+1. ABRIR O DASHBOARD
+   - Clique duas vezes em "Abrir Dashboard.bat"
+   - O dashboard sera aberto no seu navegador padrao
+
+2. ATUALIZAR O DASHBOARD COM NOVOS DADOS
+   - Certifique-se de que a planilha "Fechamento cobranca 25.xlsx"
+     nesta pasta esta atualizada
+   - Clique duas vezes em "Atualizar Dashboard.bat"
+   - Aguarde o processamento (pode levar alguns segundos)
+   - O dashboard atualizado sera aberto automaticamente
+
+================================================================================
+
+GRAFICOS DISPONIVEIS NO DASHBOARD (7 GRAFICOS):
+
+1. Barras Empilhaveis por Filial
+   - Total de titulos por filial separado por status
+   - Mostra valores pagos, em aberto e pendentes
+
+2. Pizza - Tipo de Operacao
+   - Distribuicao dos debitos por tipo
+   - ENTRADAS, ENTREGAS, LOJA
+
+3. Pizza - Doc Descricao
+   - Distribuicao por tipo de documento
+   - Avaria, Extravio, Desistencia, etc.
+
+4. Colunas Empilhaveis - Transportadora de Entradas
+   - Top 20 transportadoras com maior debito
+   - Separado por tipo de ocorrencia
+
+5. Colunas Empilhaveis - Transportadora de Entregas
+   - Top 20 transportadoras com maior debito
+   - Separado por tipo de ocorrencia
+
+6. Colunas Empilhaveis - Debitos por Mes e Tipo de Doc
+   - Evolucao mensal dos debitos (AT, TA, TD, TE)
+   - Separado por titulos PAGOS e EM ABERTO/PENDENTES
+   - Usa: Coluna H (Doc), Coluna S (Status Debito), Coluna X (Debito), Coluna P (Mes Emissao)
+
+7. Pizza - Total PAGO por Tipo de Doc
+   - Distribuicao do total PAGO por tipo (AT, TA, TE, TD)
+   - Filtra apenas titulos com status "Pago"
+   - Mostra quantidade de titulos pagos e valor total pago
+   - Destaca o tipo com maior valor pago
+
+================================================================================
+
+RECURSOS INTERATIVOS DO DASHBOARD:
+
+✓ Passe o mouse sobre os graficos para ver detalhes
+✓ Clique na legenda para mostrar/ocultar series
+✓ Use o zoom para ampliar areas especificas
+✓ Clique no icone da camera para exportar graficos em PNG
+✓ Todos os valores em formato brasileiro (1.234,56)
+✓ Design futurista com cores neon de alta visibilidade
+
+================================================================================
+
+DADOS UTILIZADOS:
+
+Origem dos dados: Fechamento cobranca 25.xlsx (esta pasta)
+
+Colunas principais:
+- Coluna B: Filial
+- Coluna F: Transportadora
+- Coluna G: Tipo de Debito
+- Coluna H: Doc (tipo)
+- Coluna I: Doc descricao
+- Coluna P: Mes Emissao
+- Coluna S: Status Debito (Pago/Em aberto/Pendente)
+- Coluna X: Debito (valor em R$)
+
+================================================================================
+
+SOLUCAO DE PROBLEMAS:
+
+Se o dashboard nao abrir:
+1. Verifique se tem um navegador web instalado
+2. Tente abrir manualmente o arquivo "dashboard.html"
+   na pasta "Cobranca FC"
+
+Se a atualizacao falhar:
+1. Verifique se a planilha nao esta aberta no Excel
+2. Confirme se o Python esta instalado
+3. Verifique se as bibliotecas estao instaladas:
+   - pandas
+   - plotly
+   - openpyxl
+
+================================================================================
+
+ESTRUTURA DE PASTAS:
+
+Fechamento cobranca 25/          (ESTA PASTA)
+├── Fechamento cobranca 25.xlsx  (Planilha com dados)
+├── Abrir Dashboard.bat          (Atalho para abrir)
+├── Atualizar Dashboard.bat      (Atalho para atualizar)
+└── LEIA-ME - DASHBOARD.txt      (Este arquivo)
+
+Cobranca FC/                      (PASTA DO DASHBOARD)
+├── dashboard.html               (Dashboard interativo)
+├── dashboard_futurista.py       (Script gerador)
+└── (outros arquivos auxiliares)
+
+================================================================================
+
+ATUALIZACOES FUTURAS:
+
+Para atualizar os dados do dashboard:
+1. Atualize a planilha "Fechamento cobranca 25.xlsx" nesta pasta
+2. Execute "Atualizar Dashboard.bat"
+3. Pronto! O dashboard estara atualizado
+
+IMPORTANTE: Nao renomeie ou mova os arquivos para manter o funcionamento.
+
+================================================================================
+
+Duvidas ou suporte tecnico:
+Entre em contato com o setor de TI
+
+Data de criacao: Janeiro 2026
+Versao: 1.0
+
+================================================================================

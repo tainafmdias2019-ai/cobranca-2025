@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Cobrança 2025 - Acesso Rápido</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(157, 78, 221, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(6, 255, 165, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 0, 110, 0.3) 0%, transparent 50%);
+            pointer-events: none;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 48px;
+            font-weight: 900;
+            color: #06FFA5;
+            text-shadow:
+                0 0 20px rgba(6, 255, 165, 0.8),
+                0 0 40px rgba(6, 255, 165, 0.5),
+                0 0 60px rgba(6, 255, 165, 0.3);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 20px;
+            color: #9D4EDD;
+            text-shadow: 0 0 10px rgba(157, 78, 221, 0.6);
+            letter-spacing: 3px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.2), rgba(6, 255, 165, 0.2));
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(157, 78, 221, 0.5);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease;
+            animation-fill-mode: both;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.2s; }
+        .card:nth-child(2) { animation-delay: 0.4s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(6, 255, 165, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow:
+                0 20px 50px rgba(157, 78, 221, 0.5),
+                0 0 30px rgba(6, 255, 165, 0.3);
+            border-color: rgba(6, 255, 165, 0.8);
+        }
+
+        .card-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 10px rgba(6, 255, 165, 0.6));
+        }
+
+        .card-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #06FFA5;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(6, 255, 165, 0.6);
+        }
+
+        .card-description {
+            font-size: 14px;
+            color: #9D4EDD;
+            line-height: 1.6;
+        }
+
+        .main-button {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, #9D4EDD, #06FFA5);
+            border: none;
+            border-radius: 15px;
+            padding: 25px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow:
+                0 10px 30px rgba(157, 78, 221, 0.5),
+                0 0 20px rgba(6, 255, 165, 0.3);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease 0.6s;
+            animation-fill-mode: both;
+        }
+
+        .main-button::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .main-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .main-button:hover {
+            transform: scale(1.05);
+            box-shadow:
+                0 20px 50px rgba(157, 78, 221, 0.7),
+                0 0 40px rgba(6, 255, 165, 0.5);
+        }
+
+        .main-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.8), rgba(36, 36, 62, 0.8));
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(157, 78, 221, 0.4);
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 30px;
+            animation: fadeInUp 1s ease 0.8s;
+            animation-fill-mode: both;
+        }
+
+        .info-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #06FFA5;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(6, 255, 165, 0.6);
+        }
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-list li {
+            color: #9D4EDD;
+            font-size: 14px;
+            line-height: 2;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .info-list li::before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            color: #06FFA5;
+            text-shadow: 0 0 5px rgba(6, 255, 165, 0.6);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #9D4EDD;
+            font-size: 12px;
+            animation: fadeIn 1s ease 1s;
+            animation-fill-mode: both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 32px;
+            }
+            .subtitle {
+                font-size: 14px;
+            }
+            .main-button {
+                font-size: 18px;
+                padding: 20px;
+            }
+        }
+
+        .pulse-animation {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow:
+                    0 10px 30px rgba(157, 78, 221, 0.5),
+                    0 0 20px rgba(6, 255, 165, 0.3);
+            }
+            50% {
+                box-shadow:
+                    0 20px 50px rgba(157, 78, 221, 0.7),
+                    0 0 40px rgba(6, 255, 165, 0.5);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">📊 DASHBOARD</div>
+            <div class="subtitle">COBRANÇA 2025 • FERREIRA COSTA</div>
+        </div>
+
+        <div class="card-grid">
+            <div class="card" onclick="atualizarDashboard()">
+                <div class="card-icon">🔄</div>
+                <div class="card-title">ATUALIZAR</div>
+                <div class="card-description">
+                    Processar planilha e atualizar dados do dashboard
+                </div>
+            </div>
+
+            <div class="card" onclick="abrirLeiame()">
+                <div class="card-icon">📖</div>
+                <div class="card-title">INSTRUÇÕES</div>
+                <div class="card-description">
+                    Ver manual completo de uso e recursos
+                </div>
+            </div>
+        </div>
+
+        <a href="../Cobrança FC/dashboard.html" class="main-button pulse-animation">
+            <span>⚡ ABRIR DASHBOARD ⚡</span>
+        </a>
+
+        <div class="info-box">
+            <div class="info-title">📈 GRÁFICOS DISPONÍVEIS (7 GRÁFICOS)</div>
+            <ul class="info-list">
+                <li>Barras Empilháveis por Filial (Status do Débito)</li>
+                <li>Pizza - Total por Tipo de Operação</li>
+                <li>Pizza - Total por Doc Descrição</li>
+                <li>Colunas - Top 20 Transportadoras de Entradas</li>
+                <li>Colunas - Top 20 Transportadoras de Entregas</li>
+                <li>Colunas - Débitos por Mês e Tipo de Doc (Pagos vs Em Aberto)</li>
+                <li>Pizza - Total PAGO por Tipo de Doc (AT, TA, TE, TD)</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p>🚀 Design Futurista • Gráficos Interativos • Formatação Português BR</p>
+            <p style="margin-top: 10px; opacity: 0.7;">Ferreira Costa © 2026 • Versão 1.0</p>
+        </div>
+    </div>
+
+    <script>
+        function atualizarDashboard() {
+            if (confirm('Isso irá processar a planilha e atualizar o dashboard.\n\nCertifique-se de que a planilha não está aberta no Excel.\n\nDeseja continuar?')) {
+                // Tentar executar o arquivo bat de atualização
+                alert('Clique em OK e depois execute o arquivo:\n\n"Atualizar Dashboard.bat"\n\nna mesma pasta desta página.');
+
+                // Alternativa: abrir o arquivo bat diretamente
+                try {
+                    window.location.href = 'Atualizar Dashboard.bat';
+                } catch(e) {
+                    console.log('Execute manualmente o Atualizar Dashboard.bat');
+                }
+            }
+        }
+
+        function abrirLeiame() {
+            try {
+                window.open('LEIA-ME - DASHBOARD.txt', '_blank');
+            } catch(e) {
+                alert('Por favor, abra o arquivo:\n\n"LEIA-ME - DASHBOARD.txt"\n\nna mesma pasta desta página.');
+            }
+        }
+
+        // Adicionar efeito de partículas (opcional)
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.style.position = 'fixed';
+            particle.style.width = '3px';
+            particle.style.height = '3px';
+            particle.style.background = Math.random() > 0.5 ? '#06FFA5' : '#9D4EDD';
+            particle.style.borderRadius = '50%';
+            particle.style.pointerEvents = 'none';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = '-10px';
+            particle.style.boxShadow = '0 0 10px currentColor';
+            particle.style.zIndex = '0';
+
+            document.body.appendChild(particle);
+
+            const duration = 3000 + Math.random() * 2000;
+            const animation = particle.animate([
+                { transform: 'translateY(0px)', opacity: 1 },
+                { transform: `translateY(${window.innerHeight + 10}px)`, opacity: 0 }
+            ], {
+                duration: duration,
+                easing: 'linear'
+            });
+
+            animation.onfinish = () => particle.remove();
+        }
+
+        // Criar partículas periodicamente
+        setInterval(createParticle, 300);
+
+        // Efeito de hover nos cards
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02) rotateY(5deg)';
+            });
+
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1) rotateY(0deg)';
+            });
+        });
+
+        // Animação de entrada
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s ease';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
